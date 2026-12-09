@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>حاسبة</title>
+<style>
+
+:root{
+  --bg:#0a0a0a;--surface:#141414;--surface2:#1a1a1a;
+  --border:#2a2a2a;--red:#cc0000;--red2:#7a0000;--red3:#3a0000;
+  --text:#dddddd;--text2:#888;--text3:#555;--text4:#333;
+  --green:#2a7a2a;--radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+
+/* ===== OFFLINE ICONS ===== */
+.ti{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;vertical-align:middle}
+.ti::before{content:'';display:block;width:100%;height:100%;background-size:contain;background-repeat:no-repeat;background-position:center}
+.ti-home::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E")}
+.ti-folder::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z'/%3E%3C/svg%3E")}
+.ti-plus::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E")}
+.ti-map::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpolygon points='1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6'/%3E%3Cline x1='8' y1='2' x2='8' y2='18'/%3E%3Cline x1='16' y1='6' x2='16' y2='22'/%3E%3C/svg%3E")}
+.ti-user::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E")}
+.ti-bell::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9'/%3E%3Cpath d='M13.73 21a2 2 0 0 1-3.46 0'/%3E%3C/svg%3E")}
+.ti-urgent::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='8' x2='12' y2='12'/%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'/%3E%3C/svg%3E")}
+.ti-eye::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+.ti-chart-bar::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cline x1='18' y1='20' x2='18' y2='10'/%3E%3Cline x1='12' y1='20' x2='12' y2='4'/%3E%3Cline x1='6' y1='20' x2='6' y2='14'/%3E%3Cline x1='2' y1='20' x2='22' y2='20'/%3E%3C/svg%3E")}
+.ti-microphone::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Crect x='9' y='2' width='6' height='12' rx='3'/%3E%3Cpath d='M5 10a7 7 0 0 0 14 0'/%3E%3Cline x1='12' y1='19' x2='12' y2='22'/%3E%3Cline x1='8' y1='22' x2='16' y2='22'/%3E%3C/svg%3E")}
+.ti-shield::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E")}
+.ti-sort-descending::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cline x1='4' y1='6' x2='20' y2='6'/%3E%3Cline x1='4' y1='12' x2='14' y2='12'/%3E%3Cline x1='4' y1='18' x2='8' y2='18'/%3E%3C/svg%3E")}
+.ti-map-pin::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E")}
+.ti-search::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E")}
+.ti-adjustments-horizontal::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cline x1='21' y1='4' x2='14' y2='4'/%3E%3Cline x1='10' y1='4' x2='3' y2='4'/%3E%3Cline x1='21' y1='12' x2='12' y2='12'/%3E%3Cline x1='8' y1='12' x2='3' y2='12'/%3E%3Cline x1='21' y1='20' x2='16' y2='20'/%3E%3Cline x1='12' y1='20' x2='3' y2='20'/%3E%3Ccircle cx='12' cy='4' r='2'/%3E%3Ccircle cx='10' cy='12' r='2'/%3E%3Ccircle cx='14' cy='20' r='2'/%3E%3C/svg%3E")}
+.ti-calendar::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E")}
+.ti-video::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpolygon points='23 7 16 12 23 17 23 7'/%3E%3Crect x='1' y='5' width='15' height='14' rx='2'/%3E%3C/svg%3E")}
+.ti-camera::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E")}
+.ti-arrow-right::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3Cpolyline points='12 5 19 12 12 19'/%3E%3C/svg%3E")}
+.ti-hand-stop::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0'/%3E%3Cpath d='M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2'/%3E%3Cpath d='M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8'/%3E%3Cpath d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/%3E%3C/svg%3E")}
+.ti-alert-triangle::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/%3E%3Cline x1='12' y1='9' x2='12' y2='13'/%3E%3Cline x1='12' y1='17' x2='12.01' y2='17'/%3E%3C/svg%3E")}
+.ti-microphone-off::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cline x1='1' y1='1' x2='23' y2='23'/%3E%3Cpath d='M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6'/%3E%3Cpath d='M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23'/%3E%3Cline x1='12' y1='19' x2='12' y2='22'/%3E%3Cline x1='8' y1='22' x2='16' y2='22'/%3E%3C/svg%3E")}
+.ti-dots::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='5' cy='12' r='1'/%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3Ccircle cx='19' cy='12' r='1'/%3E%3C/svg%3E")}
+.ti-send::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cline x1='22' y1='2' x2='11' y2='13'/%3E%3Cpolygon points='22 2 15 22 11 13 2 9 22 2'/%3E%3C/svg%3E")}
+.ti-circle-check::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M22 11.08V12a10 10 0 1 1-5.93-9.14'/%3E%3Cpolyline points='22 4 12 14.01 9 11.01'/%3E%3C/svg%3E")}
+.ti-download::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='7 10 12 15 17 10'/%3E%3Cline x1='12' y1='15' x2='12' y2='3'/%3E%3C/svg%3E")}
+.ti-filter::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpolygon points='22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3'/%3E%3C/svg%3E")}
+.ti-info-circle::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='16' x2='12' y2='12'/%3E%3Cline x1='12' y1='8' x2='12.01' y2='8'/%3E%3C/svg%3E")}
+.ti-chevron-down::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")}
+.ti-chevron-up::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpolyline points='18 15 12 9 6 15'/%3E%3C/svg%3E")}
+.ti-chevron-left::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E")}
+.ti-file-report::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3C/svg%3E")}
+.ti-settings::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/%3E%3C/svg%3E")}
+.ti-lock::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Crect x='3' y='11' width='18' height='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E")}
+.ti-share::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cline x1='8.59' y1='13.51' x2='15.42' y2='17.49'/%3E%3Cline x1='15.41' y1='6.51' x2='8.59' y2='10.49'/%3E%3C/svg%3E")}
+.ti-eye-off::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/%3E%3Cline x1='1' y1='1' x2='23' y2='23'/%3E%3C/svg%3E")}
+.ti-player-stop::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3C/svg%3E")}
+.ti-player-play::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpolygon points='5 3 19 12 5 21 5 3'/%3E%3C/svg%3E")}
+.ti-device-floppy::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z'/%3E%3Cpolyline points='17 21 17 13 7 13 7 21'/%3E%3Cpolyline points='7 3 7 8 15 8'/%3E%3C/svg%3E")}
+.ti-file-plus::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='12' y1='18' x2='12' y2='12'/%3E%3Cline x1='9' y1='15' x2='15' y2='15'/%3E%3C/svg%3E")}
+.ti-file-music::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M9 13h6v3a3 3 0 0 1-6 0v-3z'/%3E%3Cline x1='11' y1='13' x2='11' y2='10'/%3E%3Cline x1='13' y1='13' x2='13' y2='11'/%3E%3C/svg%3E")}
+.ti-user-plus::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='8.5' cy='7' r='4'/%3E%3Cline x1='20' y1='8' x2='20' y2='14'/%3E%3Cline x1='23' y1='11' x2='17' y2='11'/%3E%3C/svg%3E")}
+.ti-brand-whatsapp::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21'/%3E%3Cpath d='M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1'/%3E%3C/svg%3E")}
+.ti-mail::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/%3E%3Cpolyline points='22 6 12 13 2 6'/%3E%3C/svg%3E")}
+/* Fix icon sizing */
+.menu-icon{font-size:21px;width:21px;height:21px}
+.ni{font-size:19px;width:19px;height:19px}
+.rights-icon{font-size:16px;width:16px;height:16px}
+.setting-icon{font-size:18px;width:18px;height:18px}
+.setting-arrow{font-size:16px;width:16px;height:16px}
+.type-icon{font-size:20px;width:20px;height:20px}
+.send-icon{font-size:18px;width:18px;height:18px}
+.rec-btn-icon{font-size:26px;width:26px;height:26px;color:#fff}
+.sos-icon{font-size:40px;width:40px;height:40px}
+.contact-icon{font-size:20px;width:20px;height:20px}
+
+body{background:#111;display:flex;justify-content:center;min-height:100vh;padding:20px 0}
+.phone{background:var(--bg);border-radius:40px;border:2px solid #2a2a2a;width:360px;overflow:hidden;position:relative;display:flex;flex-direction:column;min-height:780px}
+.statusbar{display:flex;justify-content:space-between;padding:12px 20px 0;color:#555;font-size:11px;flex-shrink:0}
+.screen{display:none;flex-direction:column;flex:1;overflow-y:auto;padding:12px 14px 0}
+.screen.active{display:flex}
+.screen::-webkit-scrollbar{display:none}
+.navbar{display:flex;justify-content:space-around;padding:8px 0 14px;border-top:0.5px solid var(--border);flex-shrink:0;background:var(--bg)}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 8px;border-radius:8px}
+.nav-item:active{background:#1a1a1a}
+.ni{font-size:19px;color:#444;transition:color .2s}
+.ni.active{color:var(--red)}
+.nl{font-size:8px;color:#444;transition:color .2s}
+.nl.active{color:var(--red)}
+/* COMMON */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 14px;flex-shrink:0}
+.page-title{color:#fff;font-size:15px;font-weight:500}
+.page-sub{color:var(--red);font-size:10px;letter-spacing:1px;margin-top:1px}
+.sec-label{color:#666;font-size:10px;letter-spacing:1px;margin-bottom:8px;padding:0 2px}
+.icon-btn{background:var(--surface);border:0.5px solid var(--border);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--red);font-size:17px;cursor:pointer;flex-shrink:0}
+.badge{border-radius:6px;padding:2px 7px;font-size:9px}
+.badge-new{background:#cc000022;border:0.5px solid #cc000055;color:var(--red)}
+.badge-rev{background:#2a2a2a;border:0.5px solid #3a3a3a;color:#666}
+.badge-ok{background:#002200;border:0.5px solid #004400;color:var(--green)}
+.red-btn{background:var(--red);border-radius:14px;padding:13px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:opacity .15s;width:100%}
+.red-btn:active{opacity:.85}
+.red-btn span{color:#fff;font-size:14px;font-weight:500}
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius)}
+/* HOME */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:14px}
+.stat-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:10px 8px;text-align:center}
+.stat-num{color:var(--red);font-size:19px;font-weight:500}
+.stat-lbl{color:var(--text3);font-size:9px;margin-top:2px}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.menu-btn{background:var(--surface);border:0.5px solid var(--border);border-left:3px solid var(--red);border-radius:var(--radius);padding:13px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.menu-btn:active{background:#1f1f1f}
+.menu-icon{font-size:21px;color:var(--red)}
+.menu-text{color:var(--text);font-size:11px;text-align:center}
+.menu-sub{color:var(--text3);font-size:9px}
+.inc-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:7px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.inc-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0}
+/* ARCHIVE */
+.search-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.search-box{flex:1;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:9px 12px;display:flex;align-items:center;gap:7px}
+.search-box input{background:transparent;border:none;outline:none;color:var(--text);font-size:12px;width:100%;font-family:inherit}
+.search-box input::placeholder{color:var(--text4)}
+.filter-row{display:flex;gap:7px;margin-bottom:10px;overflow-x:auto;padding-bottom:2px}
+.filter-row::-webkit-scrollbar{display:none}
+.chip{background:var(--surface);border:0.5px solid var(--border);border-radius:20px;padding:5px 12px;color:#666;font-size:10px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.chip.active{background:#1a0000;border-color:var(--red);color:var(--red)}
+.arc-card{background:var(--surface);border:0.5px solid var(--border);border-right:3px solid var(--red);border-radius:var(--radius);padding:12px;margin-bottom:8px;cursor:pointer}
+.arc-card.dim{border-right-color:#333}
+.arc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:5px}
+.arc-type{color:var(--red);font-size:10px;font-weight:500}
+.arc-type.dim{color:var(--text3)}
+.arc-title{color:var(--text);font-size:11px;font-weight:500;margin-bottom:4px}
+.arc-title.dim{color:#777}
+.arc-desc{color:var(--text3);font-size:10px;line-height:1.5;margin-bottom:7px}
+.arc-footer{display:flex;align-items:center;justify-content:space-between}
+.arc-meta{display:flex;gap:10px}
+.meta-i{display:flex;align-items:center;gap:3px;color:#444;font-size:9px}
+.mpills{display:flex;gap:4px}
+.mpill{background:#1a1a1a;border:0.5px solid var(--border);border-radius:5px;padding:2px 6px;color:var(--text3);font-size:9px;display:flex;align-items:center;gap:3px}
+/* FORM */
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.type-btn{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.type-btn.sel{border-color:var(--red);background:#1a0000}
+.type-icon{font-size:20px;color:var(--red)}
+.field{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:7px}
+.field-lbl{color:#555;font-size:9px;letter-spacing:.5px;margin-bottom:5px}
+.field input,.field select,.field textarea{background:transparent;border:none;outline:none;color:var(--text);font-size:12px;width:100%;font-family:inherit;resize:none}
+.field select option{background:#1a1a1a}
+.media-row{display:flex;gap:7px;margin-bottom:7px}
+.media-btn{flex:1;background:var(--surface);border:0.5px dashed var(--border);border-radius:var(--radius);padding:11px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.media-btn:active{border-color:var(--red)}
+.anon-row{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:11px 12px;margin-bottom:12px}
+.toggle{width:36px;height:20px;background:var(--red);border-radius:10px;position:relative;cursor:pointer;flex-shrink:0}
+.toggle-dot{width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:2px;right:2px;transition:right .2s}
+.err-msg{color:var(--red);font-size:10px;text-align:center;margin-top:6px;display:none}
+/* STATS */
+.stats-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.scard{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:12px}
+.scard-num{color:var(--red);font-size:22px;font-weight:500}
+.scard-lbl{color:var(--text3);font-size:9px;margin-top:3px}
+.scard-chg{font-size:9px;margin-top:4px;color:var(--red)}
+.chart-card{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px}
+.donut-row{display:flex;align-items:center;gap:14px}
+.legend-item{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.ldot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ltext{color:#888;font-size:9px}
+.lval{color:var(--text);font-size:9px;margin-left:auto}
+.city-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.city-name{color:#888;font-size:10px;width:76px;flex-shrink:0}
+.city-track{flex:1;background:#1f1f1f;border-radius:4px;height:6px;overflow:hidden}
+.city-fill{height:100%;border-radius:4px}
+.city-num{color:#666;font-size:9px;width:22px;text-align:left}
+.trend-chart{display:flex;align-items:flex-end;gap:4px;height:60px}
+.tbar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tbar{width:100%;border-radius:3px 3px 0 0}
+.tmonth{color:#444;font-size:8px}
+/* MAP */
+.map-container{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;position:relative;overflow:hidden}
+.map-svg{width:100%;height:200px}
+.map-dot{cursor:pointer;transition:r .2s}
+.map-dot:hover{r:9}
+.map-tooltip{background:#1a0000;border:0.5px solid var(--red);border-radius:8px;padding:6px 10px;position:absolute;font-size:10px;color:var(--text);display:none;pointer-events:none;z-index:10}
+.map-legend{display:flex;gap:16px;margin-top:8px;justify-content:center}
+.map-leg-item{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--text3)}
+.map-leg-dot{width:8px;height:8px;border-radius:50%}
+/* RIGHTS */
+.rights-card{background:var(--surface);border:0.5px solid var(--border);border-left:3px solid var(--red);border-radius:var(--radius);padding:12px;margin-bottom:8px;cursor:pointer}
+.rights-card.open .rights-body{display:block}
+.rights-top{display:flex;align-items:center;justify-content:space-between}
+.rights-title{color:var(--text);font-size:12px;font-weight:500}
+.rights-icon{color:var(--red);font-size:16px}
+.rights-body{display:none;margin-top:10px;color:var(--text3);font-size:11px;line-height:1.7;border-top:0.5px solid var(--border);padding-top:10px}
+.rights-body li{margin-bottom:5px;margin-right:12px}
+/* PROFILE */
+.profile-header{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+.avatar{width:52px;height:52px;border-radius:50%;background:#1a0000;border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--red);flex-shrink:0}
+.profile-name{color:#fff;font-size:14px;font-weight:500}
+.profile-sub{color:var(--text3);font-size:10px;margin-top:3px}
+.profile-badge{display:inline-flex;align-items:center;gap:4px;background:#1a0000;border:0.5px solid #cc000055;border-radius:6px;padding:2px 7px;color:var(--red);font-size:9px;margin-top:5px}
+.setting-row{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.setting-row:active{background:#1a1a1a}
+.setting-info{display:flex;align-items:center;gap:10px}
+.setting-icon{font-size:18px;color:var(--red)}
+.setting-title{color:var(--text);font-size:12px}
+.setting-sub{color:var(--text3);font-size:9px;margin-top:2px}
+.setting-arrow{color:#444;font-size:16px}
+.my-reports{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px}
+.my-rep-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--border)}
+.my-rep-item:last-child{border-bottom:none}
+/* EMERGENCY */
+.emergency-screen{background:#0a0000}
+.sos-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.sos-btn{width:140px;height:140px;border-radius:50%;background:#880000;border:4px solid var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;margin-bottom:24px;box-shadow:0 0 40px #cc000055}
+.sos-btn:active{transform:scale(.95)}
+.sos-pulse{position:absolute;width:140px;height:140px;border-radius:50%;border:2px solid var(--red);opacity:0;animation:sosPulse 2s ease-out infinite}
+.sos-pulse:nth-child(2){animation-delay:.6s}
+.sos-pulse:nth-child(3){animation-delay:1.2s}
+@keyframes sosPulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.8);opacity:0}}
+.sos-icon{font-size:40px;color:#fff}
+.sos-text{color:#fff;font-size:12px;margin-top:4px;font-weight:500}
+.sos-title{color:#fff;font-size:16px;font-weight:500;margin-bottom:6px;text-align:center}
+.sos-sub{color:#aa4444;font-size:11px;text-align:center;margin-bottom:24px;line-height:1.6}
+.sos-info-row{display:flex;gap:10px;width:100%;margin-bottom:16px}
+.sos-info-card{flex:1;background:#1a0000;border:0.5px solid #cc000033;border-radius:var(--radius);padding:10px;text-align:center}
+.sos-info-val{color:var(--red);font-size:11px;font-weight:500}
+.sos-info-lbl{color:#664444;font-size:9px;margin-top:3px}
+.contact-row{width:100%;display:flex;gap:8px;margin-bottom:10px}
+.contact-btn{flex:1;background:#1a0000;border:0.5px solid #cc000044;border-radius:var(--radius);padding:11px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.contact-btn:active{border-color:var(--red)}
+.contact-icon{font-size:20px;color:var(--red)}
+.contact-text{color:#aa4444;font-size:9px;text-align:center}
+/* CALCULATOR */
+#screen-calc{padding:0}
+.calc-display{background:#0f0f0f;padding:20px 20px 12px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end}
+.calc-expr{color:#555;font-size:16px;min-height:22px;text-align:right;direction:ltr}
+.calc-result{color:#fff;font-size:46px;font-weight:300;text-align:right;direction:ltr;line-height:1.1}
+.calc-hint{color:#2a2a2a;font-size:10px;text-align:center;padding:5px 0 2px}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1a1a1a;flex:1}
+.calc-btn{background:#1f1f1f;height:76px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#ddd;cursor:pointer;border:none;font-family:inherit;width:100%}
+.calc-btn:active{background:#2f2f2f}
+.calc-btn.op{background:#2a1a1a;color:#cc6666}
+.calc-btn.op:active{background:#3a2a2a}
+.calc-btn.eq{background:var(--red);color:#fff}
+.calc-btn.eq:active{background:#aa0000}
+.calc-btn.zero{grid-column:span 2;justify-content:flex-start;padding-left:28px}
+.calc-btn.clr{color:#cc4444}
+/* RECORDER */
+#screen-recorder{padding:0;background:var(--bg)}
+.rec-top-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+.rec-title{color:#fff;font-size:14px;font-weight:500}
+.rec-sub{color:var(--red);font-size:9px;letter-spacing:1px;margin-top:2px}
+.hide-btn{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:8px;padding:6px 12px;color:#555;font-size:10px;cursor:pointer;display:flex;align-items:center;gap:5px}
+.rec-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 16px}
+.lock-badge{display:inline-flex;align-items:center;gap:4px;background:#1a0000;border:0.5px solid #cc000055;border-radius:6px;padding:3px 8px;color:var(--red);font-size:9px;margin-bottom:12px}
+.rec-wave{width:280px;height:68px;margin-bottom:14px}
+.rec-time{color:#fff;font-size:42px;font-weight:300;letter-spacing:4px;margin-bottom:5px;direction:ltr;font-variant-numeric:tabular-nums}
+.rec-status-txt{color:var(--text3);font-size:11px;margin-bottom:20px;min-height:16px}
+.rec-status-txt.on{color:var(--red)}
+.rec-btn-wrap{position:relative;margin-bottom:20px}
+.rec-btn{width:72px;height:72px;border-radius:50%;background:var(--red);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;z-index:1}
+.rec-btn:active{transform:scale(.95)}
+.rec-btn.on{background:#880000}
+.rec-btn-icon{font-size:26px;color:#fff}
+.pulse-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:2px solid var(--red);opacity:0}
+.pulse-ring.on{animation:pulse 1.5s ease-out infinite}
+@keyframes pulse{0%{transform:translate(-50%,-50%) scale(1);opacity:.6}100%{transform:translate(-50%,-50%) scale(2);opacity:0}}
+.rec-meta{display:flex;gap:12px;margin-bottom:16px}
+.meta-box{background:#141414;border:0.5px solid #2a2a2a;border-radius:8px;padding:6px 11px;text-align:center}
+.meta-val{color:var(--text);font-size:11px;font-weight:500}
+.meta-lbl{color:var(--text3);font-size:9px;margin-top:2px}
+.send-row{display:flex;gap:7px;width:100%}
+.send-btn{flex:1;background:#141414;border:0.5px solid #2a2a2a;border-radius:var(--radius);padding:10px 5px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.send-btn:active{border-color:var(--red)}
+.send-btn.off{opacity:.3;pointer-events:none}
+.send-icon{font-size:18px;color:var(--text3)}
+.send-text{color:var(--text2);font-size:9px;text-align:center}
+.recs-list{padding:0 16px 12px;overflow-y:auto}
+.recs-list::-webkit-scrollbar{display:none}
+.rec-item{background:#141414;border:0.5px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.rec-item-info{flex:1}
+.rec-item-name{color:var(--text);font-size:11px;font-weight:500}
+.rec-item-meta{color:var(--text3);font-size:9px;margin-top:2px}
+.rec-actions{display:flex;gap:6px}
+.rec-action{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:6px;padding:5px 8px;color:#666;font-size:13px;cursor:pointer}
+.rec-action:active{color:var(--red);border-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar" id="statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <svg width="36" height="36" viewBox="0 0 38 38">
+          <path d="M19 3L33 8.5L33 21Q33 31 19 35Q5 31 5 21L5 8.5Z" fill="#1a1a1a" stroke="#cc0000" stroke-width="1.5"/>
+          <ellipse cx="19" cy="20" rx="8.5" ry="5" fill="none" stroke="#cc0000" stroke-width="1.2"/>
+          <path d="M10.5 20 Q14.5 15 19 20 Q23.5 25 27.5 20" fill="none" stroke="#cc0000" stroke-width="1.2"/>
+          <circle cx="19" cy="20" r="2.8" fill="#cc0000"/>
+          <circle cx="19" cy="20" r="1.1" fill="#0a0a0a"/>
+        </svg>
+        <div>
+          <div class="page-title">ⵜⵉⴼⵉⵏⴰⵖ · الحقيقة</div>
+          <div class="page-sub">الحقيقة لا تُخفى</div>
+        </div>
+      </div>
+      <div class="icon-btn" onclick="goScreen('emergency')" style="border-color:#cc000088"><i class="ti ti-urgent" style="color:#cc0000"></i></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">247</div><div class="stat-lbl">حادثة موثقة</div></div>
+      <div class="stat-card"><div class="stat-num">18</div><div class="stat-lbl">هذا الشهر</div></div>
+      <div class="stat-card"><div class="stat-num">12</div><div class="stat-lbl">مدينة</div></div>
+    </div>
+    <div class="sec-label">القائمة الرئيسية</div>
+    <div class="menu-grid">
+      <div class="menu-btn" onclick="goScreen('archive')"><i class="ti ti-eye menu-icon"></i><div class="menu-text">الأرشيف</div><div class="menu-sub">كل الحوادث</div></div>
+      <div class="menu-btn" onclick="goScreen('stats')"><i class="ti ti-chart-bar menu-icon"></i><div class="menu-text">الإحصائيات</div><div class="menu-sub">أنماط وبيانات</div></div>
+      <div class="menu-btn" onclick="goScreen('calc')"><i class="ti ti-microphone menu-icon"></i><div class="menu-text">مسجل سري</div><div class="menu-sub">دليل قانوني</div></div>
+      <div class="menu-btn" onclick="goScreen('rights')"><i class="ti ti-shield menu-icon"></i><div class="menu-text">الحقوق</div><div class="menu-sub">حقوقك القانونية</div></div>
+      <div class="menu-btn" onclick="goScreen('map')"><i class="ti ti-map menu-icon"></i><div class="menu-text">الخريطة</div><div class="menu-sub">توزيع جغرافي</div></div>
+      <div class="menu-btn" onclick="goScreen('emergency')" style="border-left-color:#880000"><i class="ti ti-urgent menu-icon" style="color:#cc3333"></i><div class="menu-text">طوارئ</div><div class="menu-sub">SOS سريع</div></div>
+    </div>
+    <div class="red-btn" onclick="goScreen('form')" style="margin-bottom:12px">
+      <i class="ti ti-plus" style="font-size:20px;color:#fff"></i><span>سجل حادثة جديدة</span>
+    </div>
+    <div class="sec-label">آخر البلاغات</div>
+    <div class="inc-card" onclick="goScreen('archive')">
+      <div class="inc-dot"></div>
+      <div style="flex:1"><div style="color:var(--text);font-size:11px;font-weight:500">تعنيف خلال احتجاز — الدار البيضاء</div><div style="color:var(--text3);font-size:9px;margin-top:2px">منذ ساعتين · شاهد عيان</div></div>
+      <span class="badge badge-new">جديد</span>
+    </div>
+    <div class="inc-card" onclick="goScreen('archive')">
+      <div class="inc-dot" style="background:#444"></div>
+      <div style="flex:1"><div style="color:var(--text);font-size:11px;font-weight:500">توقيف تعسفي — الرباط</div><div style="color:var(--text3);font-size:9px;margin-top:2px">أمس · فيديو موثق</div></div>
+      <span class="badge badge-rev">مراجعة</span>
+    </div>
+    <div style="height:14px"></div>
+  </div>
+
+  <!-- ARCHIVE -->
+  <div class="screen" id="screen-archive">
+    <div class="topbar">
+      <div><div class="page-title">الأرشيف</div><div class="page-sub">ⴰⵔⵛⵉⵡ · 247 حادثة</div></div>
+      <div style="display:flex;gap:7px">
+        <div class="icon-btn" style="color:#666"><i class="ti ti-sort-descending"></i></div>
+        <div class="icon-btn" style="color:#666"><i class="ti ti-map-pin"></i></div>
+      </div>
+    </div>
+    <div class="search-row">
+      <div class="search-box"><i class="ti ti-search" style="font-size:15px;color:#444"></i><input type="text" placeholder="ابحث عن حادثة، مدينة..."/></div>
+      <div class="icon-btn" style="border-color:#cc000055"><i class="ti ti-adjustments-horizontal"></i></div>
+    </div>
+    <div class="filter-row">
+      <div class="chip active" onclick="filterChip(this)">الكل</div>
+      <div class="chip" onclick="filterChip(this)">توقيف تعسفي</div>
+      <div class="chip" onclick="filterChip(this)">تعنيف جسدي</div>
+      <div class="chip" onclick="filterChip(this)">تهديد وإكراه</div>
+      <div class="chip" onclick="filterChip(this)">موثق بفيديو</div>
+    </div>
+    <div style="color:var(--text3);font-size:10px;margin-bottom:10px">247 نتيجة — الأحدث أولاً</div>
+    <div class="arc-card">
+      <div class="arc-top"><span class="arc-type">توقيف تعسفي</span><span class="badge badge-new">جديد</span></div>
+      <div class="arc-title">احتجاز بدون مسوّغ قانوني — الدار البيضاء</div>
+      <div class="arc-desc">تم توقيف شاب أمام منزله دون إبراز أي وثيقة قانونية، واحتُجز لأكثر من 6 ساعات...</div>
+      <div class="arc-footer"><div class="arc-meta"><div class="meta-i"><i class="ti ti-calendar" style="font-size:11px"></i> 27 نوفمبر</div><div class="meta-i"><i class="ti ti-map-pin" style="font-size:11px"></i> الدار البيضاء</div></div><div class="mpills"><div class="mpill"><i class="ti ti-video" style="font-size:10px"></i> فيديو</div></div></div>
+    </div>
+    <div class="arc-card">
+      <div class="arc-top"><span class="arc-type">تعنيف جسدي</span><span class="badge badge-ok">موثق</span></div>
+      <div class="arc-title">ضرب خلال الاستجواب — الرباط</div>
+      <div class="arc-desc">شهادة معتقل سابق تؤكد تعرضه للضرب خلال جلسة استجواب بمركز الشرطة...</div>
+      <div class="arc-footer"><div class="arc-meta"><div class="meta-i"><i class="ti ti-calendar" style="font-size:11px"></i> 25 نوفمبر</div><div class="meta-i"><i class="ti ti-map-pin" style="font-size:11px"></i> الرباط</div></div><div class="mpills"><div class="mpill"><i class="ti ti-microphone" style="font-size:10px"></i> صوت</div></div></div>
+    </div>
+    <div class="arc-card dim">
+      <div class="arc-top"><span class="arc-type dim">تهديد وإكراه</span><span class="badge badge-rev">مراجعة</span></div>
+      <div class="arc-title dim">ابتزاز وتهديد بالاعتقال — طنجة</div>
+      <div class="arc-desc">بلاغ من مواطن يدّعي تعرضه لتهديدات متكررة من عناصر الشرطة...</div>
+      <div class="arc-footer"><div class="arc-meta"><div class="meta-i"><i class="ti ti-calendar" style="font-size:11px"></i> 20 نوفمبر</div><div class="meta-i"><i class="ti ti-map-pin" style="font-size:11px"></i> طنجة</div></div><div class="mpills"><div class="mpill"><i class="ti ti-camera" style="font-size:10px"></i> 1</div></div></div>
+    </div>
+    <div class="arc-card">
+      <div class="arc-top"><span class="arc-type">توقيف تعسفي</span><span class="badge badge-ok">موثق</span></div>
+      <div class="arc-title">اعتقال ناشط حقوقي — مراكش</div>
+      <div class="arc-desc">تم اعتقال ناشط حقوقي إثر مشاركته في وقفة احتجاجية سلمية...</div>
+      <div class="arc-footer"><div class="arc-meta"><div class="meta-i"><i class="ti ti-calendar" style="font-size:11px"></i> 18 نوفمبر</div><div class="meta-i"><i class="ti ti-map-pin" style="font-size:11px"></i> مراكش</div></div><div class="mpills"><div class="mpill"><i class="ti ti-video" style="font-size:10px"></i> فيديو</div></div></div>
+    </div>
+    <div style="height:14px"></div>
+  </div>
+
+  <!-- FORM -->
+  <div class="screen" id="screen-form">
+    <div class="topbar">
+      <div class="icon-btn" onclick="goScreen('home')"><i class="ti ti-arrow-right"></i></div>
+      <div style="flex:1;margin-right:10px"><div class="page-title">تسجيل حادثة</div><div class="page-sub">ⴱⵍⴰⵖ · بلاغ جديد</div></div>
+    </div>
+    <div id="form-body">
+      <div class="sec-label">نوع الحادثة</div>
+      <div class="type-grid">
+        <div class="type-btn sel" onclick="selType(this)"><i class="ti ti-hand-stop type-icon"></i><span style="color:var(--text);font-size:10px;text-align:center">توقيف تعسفي</span></div>
+        <div class="type-btn" onclick="selType(this)"><i class="ti ti-alert-triangle type-icon"></i><span style="color:var(--text);font-size:10px;text-align:center">تعنيف جسدي</span></div>
+        <div class="type-btn" onclick="selType(this)"><i class="ti ti-microphone-off type-icon"></i><span style="color:var(--text);font-size:10px;text-align:center">تهديد وإكراه</span></div>
+        <div class="type-btn" onclick="selType(this)"><i class="ti ti-dots type-icon"></i><span style="color:var(--text);font-size:10px;text-align:center">أخرى</span></div>
+      </div>
+      <div class="sec-label" style="margin-top:4px">تفاصيل الحادثة</div>
+      <div class="field"><div class="field-lbl">التاريخ</div><input type="date" id="f-date"/></div>
+      <div class="field"><div class="field-lbl">المدينة / المنطقة</div><input type="text" placeholder="مثال: الدار البيضاء" id="f-loc"/></div>
+      <div class="field"><div class="field-lbl">وصف ما جرى</div><textarea rows="3" placeholder="اشرح ما حدث بالتفصيل..." id="f-desc" style="line-height:1.5"></textarea></div>
+      <div class="field"><div class="field-lbl">عدد عناصر الشرطة</div><select id="f-count"><option value="">— اختر —</option><option>1</option><option>2-3</option><option>4-6</option><option>أكثر من 6</option></select></div>
+      <div class="sec-label" style="margin-top:4px">وسائط الإثبات</div>
+      <div class="media-row">
+        <div class="media-btn"><i class="ti ti-video" style="font-size:19px;color:#444"></i><span style="color:var(--text3);font-size:9px">فيديو</span></div>
+        <div class="media-btn"><i class="ti ti-camera" style="font-size:19px;color:#444"></i><span style="color:var(--text3);font-size:9px">صورة</span></div>
+        <div class="media-btn" onclick="goScreen('calc')"><i class="ti ti-microphone" style="font-size:19px;color:var(--red)"></i><span style="color:var(--red);font-size:9px">تسجيل سري</span></div>
+      </div>
+      <div class="anon-row">
+        <div><div style="color:var(--text);font-size:11px">إرسال بشكل مجهول</div><div style="color:var(--text3);font-size:9px;margin-top:2px">هويتك لن تُحفظ أبداً</div></div>
+        <div class="toggle" id="toggle" onclick="toggleAnon()"><div class="toggle-dot" id="tdot"></div></div>
+      </div>
+      <div class="red-btn" onclick="submitForm()"><i class="ti ti-send" style="font-size:17px;color:#fff"></i><span>إرسال البلاغ</span></div>
+      <div class="err-msg" id="err-msg">يرجى ملء الموقع والوصف قبل الإرسال</div>
+      <div style="height:14px"></div>
+    </div>
+    <div id="success-wrap" style="display:none;flex-direction:column;align-items:center;justify-content:center;padding:50px 20px;text-align:center">
+      <div style="font-size:52px;color:var(--red);margin-bottom:16px"><i class="ti ti-circle-check"></i></div>
+      <div style="color:#fff;font-size:16px;font-weight:500;margin-bottom:8px">تم استلام بلاغك</div>
+      <div style="color:#666;font-size:12px;line-height:1.7">شكراً على شجاعتك.<br>بلاغك سيُضاف للأرشيف<br>وسيساهم في كشف الحقيقة.</div>
+      <div style="margin-top:24px;width:100%"><div class="red-btn" onclick="resetForm();goScreen('home')"><span>العودة للرئيسية</span></div></div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="screen" id="screen-stats">
+    <div class="topbar"><div><div class="page-title">الإحصائيات</div><div class="page-sub">ⴰⵙⵏⴼⴰⵔ · تحليل البيانات</div></div><div class="icon-btn" style="color:#666"><i class="ti ti-download"></i></div></div>
+    <div class="stats-grid2">
+      <div class="scard"><div class="scard-num">247</div><div class="scard-lbl">مجموع الحوادث</div><div class="scard-chg">↑ 18 هذا الشهر</div></div>
+      <div class="scard"><div class="scard-num">12</div><div class="scard-lbl">مدن موثقة</div><div class="scard-chg">↑ 2 جديدة</div></div>
+      <div class="scard"><div class="scard-num">83%</div><div class="scard-lbl">لها وسائط</div><div class="scard-chg">↑ 5%</div></div>
+      <div class="scard"><div class="scard-num">61%</div><div class="scard-lbl">مجهول المصدر</div><div class="scard-chg" style="color:var(--text3)">— مستقر</div></div>
+    </div>
+    <div class="sec-label">توزيع حسب النوع</div>
+    <div class="chart-card">
+      <div class="donut-row">
+        <div style="position:relative;width:88px;height:88px;flex-shrink:0">
+          <svg viewBox="0 0 90 90" width="88" height="88">
+            <circle cx="45" cy="45" r="30" fill="none" stroke="#1f1f1f" stroke-width="14"/>
+            <circle cx="45" cy="45" r="30" fill="none" stroke="#cc0000" stroke-width="14" stroke-dasharray="70.69 117.81" transform="rotate(-90 45 45)"/>
+            <circle cx="45" cy="45" r="30" fill="none" stroke="#7a0000" stroke-width="14" stroke-dasharray="44.18 144.32" stroke-dashoffset="-70.69" transform="rotate(-90 45 45)"/>
+            <circle cx="45" cy="45" r="30" fill="none" stroke="#3a0000" stroke-width="14" stroke-dasharray="29.45 159.05" stroke-dashoffset="-114.87" transform="rotate(-90 45 45)"/>
+            <circle cx="45" cy="45" r="30" fill="none" stroke="#2a2a2a" stroke-width="14" stroke-dasharray="44.18 144.32" stroke-dashoffset="-144.32" transform="rotate(-90 45 45)"/>
+          </svg>
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center"><div style="color:#fff;font-size:14px;font-weight:500">247</div><div style="color:#555;font-size:8px">حادثة</div></div>
+        </div>
+        <div style="flex:1">
+          <div class="legend-item"><div class="ldot" style="background:#cc0000"></div><span class="ltext">توقيف تعسفي</span><span class="lval">37%</span></div>
+          <div class="legend-item"><div class="ldot" style="background:#7a0000"></div><span class="ltext">تعنيف جسدي</span><span class="lval">23%</span></div>
+          <div class="legend-item"><div class="ldot" style="background:#3a0000"></div><span class="ltext">تهديد وإكراه</span><span class="lval">16%</span></div>
+          <div class="legend-item"><div class="ldot" style="background:#2a2a2a"></div><span class="ltext">أخرى</span><span class="lval">24%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sec-label">أكثر المدن توثيقاً</div>
+    <div class="chart-card">
+      <div class="city-row"><span class="city-name">الدار البيضاء</span><div class="city-track"><div class="city-fill" style="width:85%;background:#cc0000"></div></div><span class="city-num">82</span></div>
+      <div class="city-row"><span class="city-name">الرباط</span><div class="city-track"><div class="city-fill" style="width:62%;background:#aa0000"></div></div><span class="city-num">60</span></div>
+      <div class="city-row"><span class="city-name">طنجة</span><div class="city-track"><div class="city-fill" style="width:44%;background:#880000"></div></div><span class="city-num">43</span></div>
+      <div class="city-row"><span class="city-name">مراكش</span><div class="city-track"><div class="city-fill" style="width:30%;background:#660000"></div></div><span class="city-num">29</span></div>
+      <div class="city-row"><span class="city-name">فاس</span><div class="city-track"><div class="city-fill" style="width:21%;background:#440000"></div></div><span class="city-num">20</span></div>
+    </div>
+    <div class="sec-label">تطور الحوادث الشهرية</div>
+    <div class="chart-card"><div class="trend-chart" id="trend-chart"></div></div>
+    <div style="height:14px"></div>
+  </div>
+
+  <!-- MAP -->
+  <div class="screen" id="screen-map">
+    <div class="topbar"><div><div class="page-title">خريطة الحوادث</div><div class="page-sub">ⴰⵙⵏⴼⴰⵔ · توزيع جغرافي</div></div><div class="icon-btn" style="color:#666"><i class="ti ti-filter"></i></div></div>
+    <div class="filter-row">
+      <div class="chip active" onclick="filterChip(this)">الكل</div>
+      <div class="chip" onclick="filterChip(this)">توقيف</div>
+      <div class="chip" onclick="filterChip(this)">تعنيف</div>
+      <div class="chip" onclick="filterChip(this)">تهديد</div>
+    </div>
+    <div class="map-container">
+      <div class="map-tooltip" id="map-tooltip"></div>
+      <svg class="map-svg" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Morocco outline simplified -->
+        <path d="M60,20 L200,15 L240,30 L260,60 L255,100 L230,130 L200,160 L170,180 L140,185 L100,175 L70,155 L40,120 L30,80 L40,45 Z" fill="#141414" stroke="#2a2a2a" stroke-width="1.5"/>
+        <!-- Cities dots -->
+        <circle class="map-dot" cx="110" cy="100" r="12" fill="#cc0000" fill-opacity="0.8" onclick="showMapTip(event,'الدار البيضاء','82 حادثة')"/>
+        <circle class="map-dot" cx="105" cy="80" r="9" fill="#aa0000" fill-opacity="0.8" onclick="showMapTip(event,'الرباط','60 حادثة')"/>
+        <circle class="map-dot" cx="90" cy="55" r="7" fill="#880000" fill-opacity="0.8" onclick="showMapTip(event,'طنجة','43 حادثة')"/>
+        <circle class="map-dot" cx="145" cy="130" r="6" fill="#660000" fill-opacity="0.8" onclick="showMapTip(event,'مراكش','29 حادثة')"/>
+        <circle class="map-dot" cx="155" cy="85" r="5" fill="#440000" fill-opacity="0.8" onclick="showMapTip(event,'فاس','20 حادثة')"/>
+        <circle class="map-dot" cx="195" cy="70" r="4" fill="#330000" fill-opacity="0.8" onclick="showMapTip(event,'وجدة','8 حوادث')"/>
+        <circle class="map-dot" cx="130" cy="60" r="4" fill="#330000" fill-opacity="0.8" onclick="showMapTip(event,'مكناس','7 حوادث')"/>
+        <!-- Labels -->
+        <text x="124" y="104" fill="#fff" font-size="8" text-anchor="middle">الدار البيضاء</text>
+        <text x="119" y="78" fill="#ddd" font-size="7" text-anchor="middle">الرباط</text>
+        <text x="80" y="50" fill="#bbb" font-size="7" text-anchor="middle">طنجة</text>
+        <text x="158" y="134" fill="#bbb" font-size="7" text-anchor="middle">مراكش</text>
+        <text x="169" y="85" fill="#999" font-size="7" text-anchor="middle">فاس</text>
+      </svg>
+      <div class="map-legend">
+        <div class="map-leg-item"><div class="map-leg-dot" style="background:#cc0000;width:12px;height:12px;border-radius:50%"></div><span>+50 حادثة</span></div>
+        <div class="map-leg-item"><div class="map-leg-dot" style="background:#770000;width:9px;height:9px;border-radius:50%"></div><span>20-50</span></div>
+        <div class="map-leg-item"><div class="map-leg-dot" style="background:#440000;width:7px;height:7px;border-radius:50%"></div><span>أقل من 20</span></div>
+      </div>
+    </div>
+    <div class="sec-label">ملخص المناطق</div>
+    <div class="chart-card">
+      <div class="city-row"><span class="city-name">الغرب</span><div class="city-track"><div class="city-fill" style="width:78%;background:#cc0000"></div></div><span class="city-num">142</span></div>
+      <div class="city-row"><span class="city-name">الشمال</span><div class="city-track"><div class="city-fill" style="width:40%;background:#880000"></div></div><span class="city-num">58</span></div>
+      <div class="city-row"><span class="city-name">الجنوب</span><div class="city-track"><div class="city-fill" style="width:22%;background:#550000"></div></div><span class="city-num">29</span></div>
+      <div class="city-row"><span class="city-name">الشرق</span><div class="city-track"><div class="city-fill" style="width:12%;background:#330000"></div></div><span class="city-num">18</span></div>
+    </div>
+    <div style="height:14px"></div>
+  </div>
+
+  <!-- RIGHTS -->
+  <div class="screen" id="screen-rights">
+    <div class="topbar"><div><div class="page-title">حقوقك القانونية</div><div class="page-sub">ⵜⵉⵣⵔⴼⴰⵏ · حقوق المواطن</div></div><div class="icon-btn" style="color:#666"><i class="ti ti-share"></i></div></div>
+    <div style="background:#1a0000;border:0.5px solid #cc000033;border-radius:var(--radius);padding:11px 13px;margin-bottom:14px;display:flex;gap:9px;align-items:flex-start">
+      <i class="ti ti-info-circle" style="color:var(--red);font-size:18px;flex-shrink:0;margin-top:1px"></i>
+      <div style="color:#aa4444;font-size:10px;line-height:1.6">احفظ هذه الحقوق — اقرأها قبل أي تعامل مع الشرطة. المعرفة هي أقوى سلاح قانوني.</div>
+    </div>
+    <div class="rights-card" onclick="toggleRights(this)">
+      <div class="rights-top"><span class="rights-title">🛑 حق التوقيف والاعتقال</span><i class="ti ti-chevron-down rights-icon"></i></div>
+      <div class="rights-body">
+        <ul>
+          <li>لا يجوز توقيفك بدون أمر قضائي أو تلبس بجريمة</li>
+          <li>يحق لك معرفة سبب التوقيف فوراً</li>
+          <li>مدة الحراسة النظرية أقصاها 48 ساعة قابلة للتمديد مرة واحدة</li>
+          <li>يحق لك الاستعانة بمحامٍ من بداية الاحتجاز</li>
+          <li>يحق لك إخطار أحد أقاربك باحتجازك</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rights-card" onclick="toggleRights(this)">
+      <div class="rights-top"><span class="rights-title">🎙️ حق الصمت والاستجواب</span><i class="ti ti-chevron-down rights-icon"></i></div>
+      <div class="rights-body">
+        <ul>
+          <li>لك حق الصمت التام — لست ملزماً بالإجابة</li>
+          <li>أي اعتراف منتزع بالإكراه باطل قانوناً</li>
+          <li>لا يجوز الاستجواب بدون حضور محامٍ إن طلبته</li>
+          <li>يحق لك رفض التوقيع على أي وثيقة دون قراءتها</li>
+          <li>التسجيل الصوتي لأي استجواب مشروع كدليل</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rights-card" onclick="toggleRights(this)">
+      <div class="rights-top"><span class="rights-title">🏥 حق السلامة الجسدية</span><i class="ti ti-chevron-down rights-icon"></i></div>
+      <div class="rights-body">
+        <ul>
+          <li>أي تعنيف جسدي جريمة يعاقب عليها القانون</li>
+          <li>يحق لك طلب الكشف الطبي فور الإفراج عنك</li>
+          <li>وثّق أي إصابة بالتصوير وشهود العيان</li>
+          <li>يمكنك تقديم شكوى ضد الشرطي أمام النيابة العامة</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rights-card" onclick="toggleRights(this)">
+      <div class="rights-top"><span class="rights-title">⚖️ حق التقاضي والشكاوى</span><i class="ti ti-chevron-down rights-icon"></i></div>
+      <div class="rights-body">
+        <ul>
+          <li>يحق لك تقديم شكوى ضد أي عنصر شرطة أمام وكيل الملك</li>
+          <li>يمكنك اللجوء للمجلس الوطني لحقوق الإنسان (CNDH)</li>
+          <li>احتفظ بكل الوثائق: محاضر، شهادات، صور</li>
+          <li>يحق لك توكيل محامٍ في أي مرحلة</li>
+          <li>مدة الطعن في الاعتقال: 48 ساعة أمام قاضي التحقيق</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rights-card" onclick="toggleRights(this)">
+      <div class="rights-top"><span class="rights-title">📱 حق التوثيق والتسجيل</span><i class="ti ti-chevron-down rights-icon"></i></div>
+      <div class="rights-body">
+        <ul>
+          <li>تصوير الشرطة في الأماكن العامة مشروع قانوناً</li>
+          <li>التسجيل الصوتي خلال الاستجواب دليل مقبول</li>
+          <li>لا يحق للشرطة مصادرة هاتفك بدون أمر قضائي</li>
+          <li>احتفظ بنسخ احتياطية سحابية فورية للتسجيلات</li>
+        </ul>
+      </div>
+    </div>
+    <div style="height:14px"></div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="screen" id="screen-profile">
+    <div class="topbar"><div><div class="page-title">حسابي</div><div class="page-sub">ⴰⵃⵙⴰⴱ · إعداداتي</div></div><div class="icon-btn" style="color:#666"><i class="ti ti-settings"></i></div></div>
+    <div class="profile-header">
+      <div class="avatar"><i class="ti ti-user"></i></div>
+      <div>
+        <div class="profile-name">مجهول الهوية</div>
+        <div class="profile-sub">عضو منذ أكتوبر 2026</div>
+        <div class="profile-badge"><i class="ti ti-lock" style="font-size:10px"></i><span>هويتك محمية تماماً</span></div>
+      </div>
+    </div>
+    <div class="sec-label">بلاغاتي</div>
+    <div class="my-reports chart-card" style="margin-bottom:12px">
+      <div class="my-rep-item">
+        <i class="ti ti-file-report" style="color:var(--red);font-size:17px;flex-shrink:0"></i>
+        <div style="flex:1"><div style="color:var(--text);font-size:11px">توقيف تعسفي — الدار البيضاء</div><div style="color:var(--text3);font-size:9px;margin-top:2px">27 نوفمبر 2026</div></div>
+        <span class="badge badge-new">جديد</span>
+      </div>
+      <div class="my-rep-item">
+        <i class="ti ti-file-report" style="color:#555;font-size:17px;flex-shrink:0"></i>
+        <div style="flex:1"><div style="color:var(--text);font-size:11px">تهديد وإكراه — الرباط</div><div style="color:var(--text3);font-size:9px;margin-top:2px">15 نوفمبر 2026</div></div>
+        <span class="badge badge-ok">موثق</span>
+      </div>
+    </div>
+    <div class="sec-label">الإعدادات</div>
+    <div class="setting-row" onclick="goScreen('calc')"><div class="setting-info"><i class="ti ti-microphone setting-icon"></i><div><div class="setting-title">المسجل السري</div><div class="setting-sub">الدخول عبر الحاسبة</div></div></div><i class="ti ti-chevron-left setting-arrow"></i></div>
+    <div class="setting-row"><div class="setting-info"><i class="ti ti-bell setting-icon"></i><div><div class="setting-title">الإشعارات</div><div class="setting-sub">تنبيهات البلاغات الجديدة</div></div></div><i class="ti ti-chevron-left setting-arrow"></i></div>
+    <div class="setting-row"><div class="setting-info"><i class="ti ti-lock setting-icon"></i><div><div class="setting-title">الأمان والخصوصية</div><div class="setting-sub">تشفير البيانات، حذف الحساب</div></div></div><i class="ti ti-chevron-left setting-arrow"></i></div>
+    <div class="setting-row" onclick="goScreen('emergency')"><div class="setting-info"><i class="ti ti-urgent setting-icon" style="color:#cc3333"></i><div><div class="setting-title">جهات الطوارئ</div><div class="setting-sub">أضف أشخاص موثوقين</div></div></div><i class="ti ti-chevron-left setting-arrow"></i></div>
+    <div class="setting-row"><div class="setting-info"><i class="ti ti-share setting-icon"></i><div><div class="setting-title">مشاركة التطبيق</div><div class="setting-sub">ساعد في نشر الوعي</div></div></div><i class="ti ti-chevron-left setting-arrow"></i></div>
+    <div style="height:14px"></div>
+  </div>
+
+  <!-- EMERGENCY -->
+  <div class="screen emergency-screen" id="screen-emergency">
+    <div style="display:flex;justify-content:space-between;padding:14px 20px 0;color:#554444;font-size:11px"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+    <div class="sos-wrap">
+      <div class="sos-title">وضع الطوارئ</div>
+      <div class="sos-sub">اضغط الزر لإرسال موقعك<br>وتسجيل الحادثة تلقائياً</div>
+      <div class="sos-btn" id="sos-btn" onclick="activateSOS()">
+        <div class="sos-pulse"></div>
+        <div class="sos-pulse"></div>
+        <div class="sos-pulse"></div>
+        <i class="ti ti-urgent sos-icon" id="sos-icon"></i>
+        <span class="sos-text" id="sos-text">SOS</span>
+      </div>
+      <div class="sos-info-row">
+        <div class="sos-info-card"><div class="sos-info-val" id="sos-loc">غير محدد</div><div class="sos-info-lbl">الموقع</div></div>
+        <div class="sos-info-card"><div class="sos-info-val" id="sos-time">--:--</div><div class="sos-info-lbl">الوقت</div></div>
+        <div class="sos-info-card"><div class="sos-info-val" id="sos-sent">0</div><div class="sos-info-lbl">أُرسل لـ</div></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-btn"><i class="ti ti-user-plus contact-icon"></i><span class="contact-text">أضف جهة موثوقة</span></div>
+        <div class="contact-btn"><i class="ti ti-brand-whatsapp contact-icon"></i><span class="contact-text">واتساب طوارئ</span></div>
+        <div class="contact-btn"><i class="ti ti-mail contact-icon"></i><span class="contact-text">بريد الطوارئ</span></div>
+      </div>
+      <div style="color:#554444;font-size:10px;text-align:center;line-height:1.6">
+        عند الضغط يتم إرسال موقعك الحالي<br>وتسجيل صوتي تلقائي لمدة 60 ثانية<br>لجهات الطوارئ المحددة
+      </div>
+    </div>
+    <div style="padding:0 16px 16px;display:flex;gap:8px">
+      <div class="red-btn" onclick="goScreen('home')" style="background:#1a0000;border:0.5px solid #cc000044"><span style="color:#cc4444;font-size:13px">إلغاء الطوارئ</span></div>
+    </div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="screen" id="screen-calc" style="padding:0">
+    <div class="calc-display">
+      <div class="calc-expr" id="calc-expr"></div>
+      <div class="calc-result" id="calc-result">0</div>
+      <div class="calc-hint">اضغط = ثلاث مرات للدخول</div>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-btn clr" onclick="calcBtn('C')">C</div>
+      <div class="calc-btn op" onclick="calcBtn('+/-')">+/-</div>
+      <div class="calc-btn op" onclick="calcBtn('%')">%</div>
+      <div class="calc-btn op" onclick="calcBtn('÷')">÷</div>
+      <div class="calc-btn" onclick="calcBtn('7')">7</div>
+      <div class="calc-btn" onclick="calcBtn('8')">8</div>
+      <div class="calc-btn" onclick="calcBtn('9')">9</div>
+      <div class="calc-btn op" onclick="calcBtn('×')">×</div>
+      <div class="calc-btn" onclick="calcBtn('4')">4</div>
+      <div class="calc-btn" onclick="calcBtn('5')">5</div>
+      <div class="calc-btn" onclick="calcBtn('6')">6</div>
+      <div class="calc-btn op" onclick="calcBtn('-')">−</div>
+      <div class="calc-btn" onclick="calcBtn('1')">1</div>
+      <div class="calc-btn" onclick="calcBtn('2')">2</div>
+      <div class="calc-btn" onclick="calcBtn('3')">3</div>
+      <div class="calc-btn op" onclick="calcBtn('+')">+</div>
+      <div class="calc-btn zero" onclick="calcBtn('0')">0</div>
+      <div class="calc-btn" onclick="calcBtn('.')">.</div>
+      <div class="calc-btn eq" onclick="calcBtn('=')">=</div>
+    </div>
+  </div>
+
+  <!-- RECORDER -->
+  <div class="screen" id="screen-recorder" style="padding:0;background:var(--bg)">
+    <div class="rec-top-bar">
+      <div><div class="rec-title">المسجل السري</div><div class="rec-sub">ⴰⵙⴽⵏⴼⵓ · دليل قانوني</div></div>
+      <div class="hide-btn" onclick="goScreen('calc')"><i class="ti ti-eye-off"></i><span>إخفاء</span></div>
+    </div>
+    <div class="rec-center">
+      <div class="lock-badge"><i class="ti ti-lock" style="font-size:11px"></i><span>تسجيل مشفر · مجهول الهوية</span></div>
+      <div class="rec-wave"><canvas id="wave-canvas" width="280" height="68"></canvas></div>
+      <div class="rec-time" id="rec-time">00:00</div>
+      <div class="rec-status-txt" id="rec-status-txt">جاهز للتسجيل</div>
+      <div class="rec-btn-wrap">
+        <div class="pulse-ring" id="pulse-ring"></div>
+        <button class="rec-btn" id="rec-btn" onclick="toggleRec()">
+          <i class="ti ti-microphone rec-btn-icon" id="rec-icon"></i>
+        </button>
+      </div>
+      <div class="rec-meta">
+        <div class="meta-box"><div class="meta-val" id="m-date">--/--</div><div class="meta-lbl">التاريخ</div></div>
+        <div class="meta-box"><div class="meta-val" id="m-time">--:--</div><div class="meta-lbl">الوقت</div></div>
+        <div class="meta-box"><div class="meta-val" id="m-size">0 ك</div><div class="meta-lbl">الحجم</div></div>
+      </div>
+      <div class="send-row">
+        <div class="send-btn off" id="btn-save" onclick="saveRec()"><i class="ti ti-device-floppy send-icon"></i><span class="send-text">حفظ كدليل</span></div>
+        <div class="send-btn off" id="btn-share" onclick="shareRec()"><i class="ti ti-share send-icon"></i><span class="send-text">إرسال آمن</span></div>
+        <div class="send-btn off" id="btn-report" onclick="addReport()"><i class="ti ti-file-plus send-icon"></i><span class="send-text">أضف للبلاغ</span></div>
+      </div>
+    </div>
+    <div class="recs-list" id="recs-list">
+      <div style="color:#333;font-size:10px;text-align:center;padding:6px 0 10px">التسجيلات المحفوظة</div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-item" onclick="goScreen('home')"><i class="ti ti-home ni active" id="ni-home"></i><span class="nl active" id="nl-home">الرئيسية</span></div>
+    <div class="nav-item" onclick="goScreen('archive')"><i class="ti ti-folder ni" id="ni-archive"></i><span class="nl" id="nl-archive">الأرشيف</span></div>
+    <div class="nav-item" onclick="goScreen('form')"><i class="ti ti-plus ni" id="ni-form"></i><span class="nl" id="nl-form">بلاغ</span></div>
+    <div class="nav-item" onclick="goScreen('map')"><i class="ti ti-map ni" id="ni-map"></i><span class="nl" id="nl-map">الخريطة</span></div>
+    <div class="nav-item" onclick="goScreen('profile')"><i class="ti ti-user ni" id="ni-profile"></i><span class="nl" id="nl-profile">حسابي</span></div>
+  </nav>
+</div>
+
+<script>
+const NAV=['home','archive','form','map','profile'];
+const ALL=['home','archive','form','stats','map','rights','profile','emergency','calc','recorder'];
+
+function goScreen(id){
+  ALL.forEach(s=>{document.getElementById('screen-'+s).classList.remove('active');});
+  NAV.forEach(s=>{
+    if(document.getElementById('ni-'+s)){
+      document.getElementById('ni-'+s).classList.remove('active');
+      document.getElementById('nl-'+s).classList.remove('active');
+    }
+  });
+  document.getElementById('screen-'+id).classList.add('active');
+  if(NAV.includes(id)){
+    document.getElementById('ni-'+id).classList.add('active');
+    document.getElementById('nl-'+id).classList.add('active');
+  }
+  const nb=document.getElementById('main-navbar');
+  const sb=document.getElementById('statusbar');
+  const hideNav=['calc','recorder','emergency'];
+  nb.style.display=hideNav.includes(id)?'none':'flex';
+  sb.style.display=id==='calc'||id==='emergency'?'none':'flex';
+  const el=document.getElementById('screen-'+id);
+  if(el)el.scrollTop=0;
+  if(id==='recorder')updateMeta();
+}
+
+function filterChip(el){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');}
+function selType(el){document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');}
+
+let anonOn=true;
+function toggleAnon(){
+  anonOn=!anonOn;
+  document.getElementById('tdot').style.right=anonOn?'2px':'18px';
+  document.getElementById('toggle').style.background=anonOn?'#cc0000':'#333';
+}
+
+function submitForm(){
+  const loc=document.getElementById('f-loc').value.trim();
+  const desc=document.getElementById('f-desc').value.trim();
+  const err=document.getElementById('err-msg');
+  if(!loc||!desc){err.style.display='block';return;}
+  err.style.display='none';
+  document.getElementById('form-body').style.display='none';
+  document.getElementById('success-wrap').style.display='flex';
+}
+function resetForm(){
+  document.getElementById('form-body').style.display='block';
+  document.getElementById('success-wrap').style.display='none';
+  ['f-loc','f-desc','f-date'].forEach(id=>document.getElementById(id).value='');
+}
+
+function toggleRights(card){
+  card.classList.toggle('open');
+  const icon=card.querySelector('.ti-chevron-down,.ti-chevron-up');
+  if(icon){icon.className=card.classList.contains('open')?'ti ti-chevron-up rights-icon':'ti ti-chevron-down rights-icon';}
+}
+
+function showMapTip(e,city,count){
+  const tip=document.getElementById('map-tooltip');
+  tip.textContent=city+' — '+count;
+  tip.style.display='block';
+  tip.style.top=(e.offsetY-40)+'px';
+  tip.style.left=(e.offsetX-60)+'px';
+  setTimeout(()=>{tip.style.display='none';},2000);
+}
+
+let sosActive=false;
+function activateSOS(){
+  if(sosActive)return;
+  sosActive=true;
+  const btn=document.getElementById('sos-btn');
+  btn.style.background='#cc0000';
+  document.getElementById('sos-icon').className='ti ti-send sos-icon';
+  document.getElementById('sos-text').textContent='إرسال...';
+  const now=new Date();
+  document.getElementById('sos-time').textContent=now.toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('sos-loc').textContent='المغرب';
+  setTimeout(()=>{
+    document.getElementById('sos-sent').textContent='3';
+    document.getElementById('sos-text').textContent='أُرسل';
+    document.getElementById('sos-icon').className='ti ti-circle-check sos-icon';
+  },1500);
+}
+
+// CALCULATOR
+let cVal='0',cExpr='',cOp=null,cNew=true,eqN=0;
+function calcBtn(b){
+  const res=document.getElementById('calc-result');
+  const expr=document.getElementById('calc-expr');
+  if(b==='='){
+    eqN++;
+    if(eqN>=3){eqN=0;goScreen('recorder');return;}
+    if(cOp&&!cNew){
+      const a=parseFloat(cExpr),v=parseFloat(cVal);
+      let r=0;
+      if(cOp==='÷')r=v?a/v:0;
+      else if(cOp==='×')r=a*v;
+      else if(cOp==='+')r=a+v;
+      else if(cOp==='-')r=a-v;
+      cVal=String(parseFloat(r.toFixed(10)));
+      cExpr='';cOp=null;cNew=true;
+    }
+    res.textContent=cVal;return;
+  }
+  eqN=0;
+  if(b==='C'){cVal='0';cExpr='';cOp=null;cNew=true;res.textContent='0';expr.textContent='';return;}
+  if(b==='+/-'){cVal=String(-parseFloat(cVal));res.textContent=cVal;return;}
+  if(b==='%'){cVal=String(parseFloat(cVal)/100);res.textContent=cVal;return;}
+  if(['÷','×','+','-'].includes(b)){cOp=b;cExpr=cVal;cNew=true;expr.textContent=cVal+' '+b;return;}
+  if(b==='.'){if(cNew){cVal='0.';cNew=false;}else if(!cVal.includes('.'))cVal+='.';res.textContent=cVal;return;}
+  if(cNew){cVal=b;cNew=false;}else cVal=cVal==='0'?b:cVal+b;
+  res.textContent=cVal;
+}
+
+// RECORDER
+let mRec=null,chunks=[],isRec=false,recSec=0,recInt=null,animFr=null,savedRecs=[];
+function updateMeta(){
+  const n=new Date();
+  document.getElementById('m-date').textContent=n.toLocaleDateString('ar-MA',{day:'2-digit',month:'2-digit'});
+  document.getElementById('m-time').textContent=n.toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'});
+}
+function toggleRec(){if(isRec)stopRec();else startRec();}
+async function startRec(){
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    mRec=new MediaRecorder(stream);chunks=[];
+    mRec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
+    mRec.start(100);isRec=true;recSec=0;
+    document.getElementById('rec-btn').classList.add('on');
+    document.getElementById('rec-icon').className='ti ti-player-stop rec-btn-icon';
+    document.getElementById('pulse-ring').classList.add('on');
+    document.getElementById('rec-status-txt').textContent='جاري التسجيل...';
+    document.getElementById('rec-status-txt').classList.add('on');
+    setActions(false);
+    recInt=setInterval(()=>{
+      recSec++;
+      const m=Math.floor(recSec/60).toString().padStart(2,'0');
+      const s=(recSec%60).toString().padStart(2,'0');
+      document.getElementById('rec-time').textContent=m+':'+s;
+      const kb=Math.round(recSec*8);
+      document.getElementById('m-size').textContent=kb<1000?kb+' ك':Math.round(kb/1000)+' م';
+    },1000);
+    startWave(stream);updateMeta();
+  }catch(e){document.getElementById('rec-status-txt').textContent='لم يُسمح بالوصول للميكروفون';}
+}
+function stopRec(){
+  mRec.stop();mRec.stream.getTracks().forEach(t=>t.stop());isRec=false;
+  clearInterval(recInt);stopWave();
+  document.getElementById('rec-btn').classList.remove('on');
+  document.getElementById('rec-icon').className='ti ti-microphone rec-btn-icon';
+  document.getElementById('pulse-ring').classList.remove('on');
+  document.getElementById('rec-status-txt').textContent='اكتمل التسجيل — جاهز للحفظ';
+  document.getElementById('rec-status-txt').classList.remove('on');
+  setActions(true);
+}
+function setActions(on){['btn-save','btn-share','btn-report'].forEach(id=>document.getElementById(id).classList.toggle('off',!on));}
+let aCtx=null,analyser=null;
+function startWave(stream){
+  const canvas=document.getElementById('wave-canvas');
+  const ctx=canvas.getContext('2d');
+  aCtx=new AudioContext();analyser=aCtx.createAnalyser();analyser.fftSize=64;
+  aCtx.createMediaStreamSource(stream).connect(analyser);
+  const data=new Uint8Array(analyser.frequencyBinCount);
+  function draw(){
+    animFr=requestAnimationFrame(draw);analyser.getByteFrequencyData(data);
+    ctx.clearRect(0,0,280,68);
+    const bars=20,bw=8,gap=6,tot=bars*(bw+gap)-gap,sx=(280-tot)/2;
+    for(let i=0;i<bars;i++){
+      const v=data[i]||0,h=Math.max(4,(v/255)*60),al=0.4+0.6*(v/255);
+      ctx.fillStyle=`rgba(204,0,0,${al})`;ctx.beginPath();ctx.roundRect(sx+i*(bw+gap),34-h/2,bw,h,3);ctx.fill();
+    }
+  }draw();
+}
+function stopWave(){
+  if(animFr)cancelAnimationFrame(animFr);
+  const canvas=document.getElementById('wave-canvas');
+  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,280,68);
+  const bars=20,bw=8,gap=6,tot=bars*(bw+gap)-gap,sx=(280-tot)/2;
+  for(let i=0;i<bars;i++){ctx.fillStyle='rgba(204,0,0,0.15)';ctx.beginPath();ctx.roundRect(sx+i*(bw+gap),31,bw,6,3);ctx.fill();}
+}
+function saveRec(){
+  if(!chunks.length)return;
+  const blob=new Blob(chunks,{type:'audio/webm'});
+  const url=URL.createObjectURL(blob);
+  const n=new Date();
+  const name='دليل_'+n.toLocaleDateString('ar-MA').replace(/\//g,'-')+'_'+n.toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'}).replace(':','-');
+  savedRecs.unshift({name,url,dur:document.getElementById('rec-time').textContent});
+  renderRecs();
+  const a=document.createElement('a');a.href=url;a.download=name+'.webm';a.click();
+  document.getElementById('rec-status-txt').textContent='تم الحفظ كدليل قانوني';
+}
+function shareRec(){document.getElementById('rec-status-txt').textContent='تم الإرسال — محمي بالتشفير';setTimeout(()=>{document.getElementById('rec-status-txt').textContent='اكتمل التسجيل — جاهز للحفظ';},2500);}
+function addReport(){document.getElementById('rec-status-txt').textContent='أُضيف للبلاغ بنجاح';setTimeout(()=>{document.getElementById('rec-status-txt').textContent='اكتمل التسجيل — جاهز للحفظ';},2500);}
+function renderRecs(){
+  const list=document.getElementById('recs-list');
+  list.innerHTML='<div style="color:#333;font-size:10px;text-align:center;padding:6px 0 10px">التسجيلات المحفوظة</div>';
+  savedRecs.forEach((r,i)=>{
+    const d=document.createElement('div');d.className='rec-item';
+    d.innerHTML=`<i class="ti ti-file-music" style="font-size:17px;color:var(--red);flex-shrink:0"></i><div class="rec-item-info"><div class="rec-item-name">${r.name}</div><div class="rec-item-meta">${r.dur} · مشفر</div></div><div class="rec-actions"><div class="rec-action" onclick="playR(${i})"><i class="ti ti-player-play"></i></div><div class="rec-action" onclick="dlR(${i})"><i class="ti ti-download"></i></div></div>`;
+    list.appendChild(d);
+  });
+}
+function playR(i){new Audio(savedRecs[i].url).play();}
+function dlR(i){const a=document.createElement('a');a.href=savedRecs[i].url;a.download=savedRecs[i].name+'.webm';a.click();}
+
+// TREND CHART
+const months=['يول','أغس','سبت','أكت','نوف','ديس'],vals=[12,19,15,24,21,18],mx=Math.max(...vals);
+const chart=document.getElementById('trend-chart');
+months.forEach((m,i)=>{
+  const h=Math.round((vals[i]/mx)*50);
+  const al=Math.round(100+(vals[i]/mx)*155).toString(16).padStart(2,'0');
+  const w=document.createElement('div');w.className='tbar-wrap';
+  w.innerHTML=`<div class="tbar" style="height:${h}px;background:#cc0000${al}"></div><span class="tmonth">${m}</span>`;
+  chart.appendChild(w);
+});
+stopWave();
+</script>
+</body>
+</html>
